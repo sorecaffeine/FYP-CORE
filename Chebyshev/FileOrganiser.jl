@@ -40,3 +40,4 @@ function clean()
     end
 
     println("✅ File organization complete.")
+end
