@@ -9,7 +9,7 @@ include("Testmodel.jl")
 
 function Dualmain(train::String,layers::Int64,hidden::Int64,k::Int64,etaAdam::Float64,etaDescent::Float64,batchsize::Int64,test::String)
     print("Running Main.jl")
-    modelfile,finaloss=KACN(train,layers,hidden,k,etaAdam,etaDescent,batchsize)
+    modelfile,finaloss=KACNDualOptimiser(train,layers,hidden,k,etaAdam,etaDescent,batchsize)
    predfile,obsfile,mse,mae= Testmodel(modelfile,test)
     return finaloss, mse,mae,predfile,obsfile
 end

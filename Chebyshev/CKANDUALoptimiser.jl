@@ -9,7 +9,7 @@ using Dates
 using Random
 #Random seed is 19
 rng=MersenneTwister(19)
-function KACN(
+function KACNDualOptimiser(
     traindir::String,
     layers::Int64,
     hidden::Int64,
