@@ -1,0 +1,3 @@
+include("FileOrganiser.jl")
+
+clean()

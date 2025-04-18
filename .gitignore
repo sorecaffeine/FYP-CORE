@@ -1,0 +1,22 @@
+# Ignore JLD2 model files
+*.jld2
+
+# Ignore all CSV files
+*.csv
+
+# Ignore log files
+*.log
+#ignore svg and png
+*.jpg
+*.svg
+*.png
+
+# Ignore Python/Jupyter-related files
+__pycache__/
+
+# Ignore Julia compilation & cache files
+.julia/
+.julia_history
+.julia/logs/
+.julia/config/
+Manifest.toml
