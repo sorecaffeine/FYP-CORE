@@ -7,7 +7,7 @@ function clean()
 
     # Define destination folders
     results_dir = joinpath(base_dir, "Results")
-    model_dir = joinpath(base_dir, "Model")
+    model_dir = joinpath(base_dir, "Models")
     hyperparameter_dir = joinpath(base_dir, "Hyperparameters")
 
     # Create directories if they don't exist
