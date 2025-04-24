@@ -2,7 +2,7 @@ using Flux
 using JLD2
 using CUDA
 using Dates
-
+include("Infersave.jl")
 # Function to load the trained model from a file
 function load_trained_model(filename)
     @info "Loading model from $filename..."
@@ -35,7 +35,14 @@ function infermodel(WW::Int64, MM::Int64, modelfile::String)
     
     # Move the prediction back to the CPU if needed
     predicted = predicted |> cpu
-    
+    observed="/home/sorecaffeine/Desktop/FYP/CODE/ALL TRAIN/OBSERVEDDATA"
+    InferSave(predicted,observed,X,modelfile)
+
+
+
+
+
+
     return predicted
 end
 

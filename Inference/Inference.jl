@@ -5,7 +5,7 @@ include("Runners/CKANDUALoptimiser.jl")#ChebyDual
 include("Runners/KALegendre.jl")#LegendreAdam
 include("Runners/KALNETDescent.jl")#LegendreDescent
 include("Runners/DE.jl")#File reader and extractor
-
+include("Infersave.jl")
 function train( Runner::String,train::String,
     hidden::Int32,layers::Int32,
     k::Int32,
@@ -41,4 +41,4 @@ modelfile="Adam_model_layers_6_hidden_32_K_36_eta_0.05_batchsize_16_2025-04-19_0
 WW=109
 MM=0
 infer=infermodel(WW,MM,modelfile)
-print(infer)
+#print(infer)

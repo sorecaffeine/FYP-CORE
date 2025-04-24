@@ -1,4 +1,3 @@
-function InferVisual(inferdata,observed)
-
-
+include("Runners/DE.jl")
+function InferVisual()
 end
