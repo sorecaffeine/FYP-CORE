@@ -6,6 +6,7 @@ include("Runners/KALegendre.jl")#LegendreAdam
 include("Runners/KALNETDescent.jl")#LegendreDescent
 include("Runners/DE.jl")#File reader and extractor
 include("Infersave.jl")
+include("InferVisual.jl")
 function train( Runner::String,train::String,
     hidden::Int32,layers::Int32,
     k::Int32,
@@ -38,7 +39,7 @@ end
 #Infer model
 #modelfile=train(Runner,train,hidden,layers,k,etaAdam,etaDescent,batchsize)
 modelfile="Adam_model_layers_6_hidden_32_K_36_eta_0.05_batchsize_16_2025-04-19_05-27-25.jld2"
-WW=109
+WW=110
 MM=0
-infer=infermodel(WW,MM,modelfile)
-#print(infer)
+inferfile,allfile=infermodel(WW,MM,modelfile)
+InferVisual(allfile,inferfile,WW,MM)

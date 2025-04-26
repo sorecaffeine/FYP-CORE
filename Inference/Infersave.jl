@@ -2,7 +2,7 @@ include("Runners/DE.jl")
 
 using CSV, DataFrames
 
-function InferSave(inferdata, observeddir, para, modelfile)
+function InferSave(inferdata, observeddir, WW,MM, modelfile)
     # Load data
     x1s, x2s, x1_arrays, y1_arrays = load_csv(observeddir, 170)
         
@@ -25,26 +25,25 @@ function InferSave(inferdata, observeddir, para, modelfile)
     println("observed size: ", size(observed))
     println("looping over ", length(x1s), " features")
     #change this naming scheme
+    col_headerinfer="$(WW)W_$(MM)MM"
+    df_inferred[!,Symbol(col_headerinfer)]=inferdata[:,1]
+    #this is for the compared data in a way,
     for i in 1:length(x1s)
         col_header = "$(x1s[i])W_$(x2s[i])MM"  # Base name for this feature
-
-        # 1. Store only predicted values in df_inferred
-        df_inferred[!, Symbol(col_header)] = inferdata[:, i]
-
-        # 2. Store both observed and predicted in df_all with suffixes
-        df_all[!, Symbol(col_header * "_obs")] = observed[:, i]
-        df_all[!, Symbol(col_header * "_pred")] = inferdata[:, i]
+        df_all[!, Symbol(col_header)] = observed[:, i]
     end
-
+    col_headerinfer="$(WW)W_$(MM)MM"
+    df_all[!,Symbol(col_headerinfer)]=inferdata[:,1]
     # Save filenames
     base_filename = splitext(modelfile)[1]
-    infer = "inferred_$(para)_$(base_filename).csv"
-    all = "all_$(para)_$(base_filename).csv"
+    inferfile = "inferred_$(WW)WW_$(MM)MM_$(base_filename).csv"
+    allfile = "all_$(WW)WW_$(MM)MM_$(base_filename).csv"
 
     # Export to CSV
-    CSV.write(infer, df_inferred)
-    CSV.write(all, df_all)
+    CSV.write(inferfile, df_inferred)
+    CSV.write(allfile, df_all)
 
-    println("Saved predicted values to $infer")
-    println("Saved observed and predicted values to $all")
+    println("Saved predicted values to $inferfile")
+    println("Saved observed and predicted values to $allfile")
+    return inferfile,allfile
 end
