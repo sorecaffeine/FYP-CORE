@@ -7,7 +7,7 @@ test  = "/home/sorecaffeine/Desktop/FYP/CODE/KAN1.5/testsplit"
 
 all_best = []
 seed = 19
-
+#=
 for i in 1:3
     println("Iteration: $(i) - Adam")
     best = AdamHyperfind(test, train)
@@ -16,7 +16,7 @@ for i in 1:3
         push!(all_best, merge(best, (Optimiser = "Adam",)))
     end  
 end
-
+=#
 for i in 1:3
     println("Iteration: $(i) - Descent")
     best = DescentHyperfind(test, train)

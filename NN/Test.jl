@@ -71,7 +71,7 @@ observed=reduce(hcat,y1_arrays)
         println("Test MSE: $mse")
         println("Test MAE: $mae")
 
-        return  mse, mae,predictfile
+        return  mse, mae,predictfile,observefile
 
         
         

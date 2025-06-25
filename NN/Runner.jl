@@ -6,7 +6,7 @@ test = "/home/sorecaffeine/Desktop/FYP/CODE/KAN1.5/testsplit"
 
 BO3=[]
 seed=19 #look at the training file 
-for i in 1:3
+for i in 1:1
     println("First iteration")
     best=hyperparameterNN(test,train)
     if best !== nothing

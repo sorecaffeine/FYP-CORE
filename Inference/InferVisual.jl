@@ -13,7 +13,7 @@ using Dates
 
 function InferVisual(allfile::String, inferfile::String,WW,MM)
     timestamp = Dates.format(now(), "yyyy-mm-dd_HH-MM-SS")
-    sns.set_theme(style="darkgrid",palette="husl")
+    sns.set_theme(style="darkgrid",palette="muted")
 
     # Load CSVs
     df_all = CSV.read(allfile, DataFrame)

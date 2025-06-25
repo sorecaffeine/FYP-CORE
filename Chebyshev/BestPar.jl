@@ -36,14 +36,20 @@ df_adam, df_descent, df_dualop = split_csvs_into_three(folder)
 rename!(df_adam, :eta => :etaAdam)
 rename!(df_descent, :eta => :etaDescent)
 
-# Step 1: Align columns
-dfs = [df_adam, df_descent, df_dualop]
+
+df_adam100=sort(df_adam,:mse)
+
+df_descent100=sort(df_descent,:mse)
+
+df_dualop100=sort(df_dualop,:mse)
+
+dfs = [df_adam100, df_descent100, df_dualop100]
 
 # Step 2: Union all columns across the 3 dataframes
 combined_df = vcat(dfs...; cols = :union)
 sorted_df = sort(combined_df, :mse)
-top50_df = first(sorted_df, 50)
+top50_df = first(sorted_df, 100)
 select!(top50_df, Not([:batch_size, :predfile,:hidden]))
 top50_df = top50_df[:, [:etaAdam, :etaDescent, :layers,:k,:mse,:mae,:final_loss,:elapsed_time]]
 
-CSV.write("Top50Hyperparameters.csv", top50_df)
+CSV.write("Top100Hyperparameters.csv", top50_df)

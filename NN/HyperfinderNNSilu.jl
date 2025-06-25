@@ -6,11 +6,11 @@ include("FileOrganiser.jl")
 function hyperparameterNN(test,train)
 
 # Define possible values for each hyperparameter
-    eta=[0.005, 0.001, 0.0001, 0.0005]
-    layers = [2, 3, 4, 6]
+    eta=[0.005, 0.001,0.01,0.05]
+    layers = [2, 3, 6]
     batch_sizes = [16]
-    hidden = [64, 128, 256, 512]
-    epoch = [100, 300, 500, 700, 1000]
+    hidden = [32,64]
+    epoch = [1000]
 
     # Generate all combinations of hyperparameters
     combinations = collect(IterTools.product(hidden, eta, layers, batch_sizes, epoch))

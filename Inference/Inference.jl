@@ -39,7 +39,7 @@ end
 #Infer model
 #modelfile=train(Runner,train,hidden,layers,k,etaAdam,etaDescent,batchsize)
 modelfile="Adam_model_layers_6_hidden_32_K_36_eta_0.05_batchsize_16_2025-04-19_05-27-25.jld2"
-WW=110
+WW=112
 MM=0
 inferfile,allfile=infermodel(WW,MM,modelfile)
 InferVisual(allfile,inferfile,WW,MM)
